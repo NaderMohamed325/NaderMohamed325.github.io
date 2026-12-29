@@ -3,17 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "start": "python3 -m http.server 8000",
     "test": "node --test",
     "build:stack": "./stack/build.sh"
-  },
-  "dependencies": {
-    "@fontsource-variable/anybody": "^5.0.0",
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.0.0"
-  },
-  "devDependencies": {
-    "vite": "^8.0.0"
   }
 }
