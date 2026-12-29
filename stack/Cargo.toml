@@ -1,0 +1,19 @@
+[package]
+name = "stack"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+tun-tap = { path = "tun-tap" }
+zerocopy = { version = "0.8.48", features = ["derive"] }
+rand = "0.10.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
