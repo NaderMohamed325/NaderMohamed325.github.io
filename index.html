@@ -1,13 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nader Mohamed - Backend Developer</title>
-    <meta name="description" content="Backend Developer specializing in Spring Boot, NestJS, and microservices" />
-</head>
-<body>
-<div id="root"></div>
-<script type="module" src="/src/main.jsx"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nader Mohamed, backend engineer</title>
+    <meta name="description" content="Backend engineer in Egypt. Spring Boot, NestJS and Rust, plus a TCP stack you can shake hands with on this page." />
+    <meta name="theme-color" content="#d5dfe6" />
+    <meta property="og:title" content="Nader Mohamed, backend engineer" />
+    <meta property="og:description" content="My TCP stack is running on this page. Send it a packet." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://nadermohamed325.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://nadermohamed325.github.io/" />
+    <link rel="canonical" href="https://nadermohamed325.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="intro">
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/NaderMohamed325">GitHub</a>
+      </nav>
+      <h1><span>Nader</span> <span>Mohamed</span></h1>
+      <p class="lede">
+        I’m a backend engineer in Egypt. I also wrote a TCP stack in Rust. It’s running on this
+        page: your browser sends it a packet, and it answers.
+      </p>
+    </header>
+
+    <main>
+      <section class="wire" aria-label="Live TCP stack">
+        <div class="exchange">
+          <div class="packet" id="sent"></div>
+          <div class="ladder">
+            <p class="ends"><span>You</span><span>My stack</span></p>
+            <svg id="ladder" viewBox="0 0 300 288" aria-hidden="true"></svg>
+          </div>
+          <div class="packet" id="received"></div>
+        </div>
+
+        <div class="console">
+          <div class="controls" id="controls">
+            <button type="button" data-send="ack" disabled>Send ACK</button>
+            <button type="button" data-send="data" disabled>Send “hello”</button>
+            <button type="button" data-send="fin" disabled>Send FIN</button>
+            <button type="button" data-send="rst" disabled>Send RST</button>
+            <button type="button" data-send="new" disabled>New connection</button>
+          </div>
+          <p class="status" role="status">
+            <strong id="state">Starting</strong>
+            <span id="note">Loading the stack.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="explain">
+        <h2>That was a real handshake</h2>
+        <div class="prose">
+          <p>
+            On Linux, <a href="https://github.com/NaderMohamed325/trust">trust</a> reads raw packets
+            from a TUN interface and does the kernel’s job itself. It parses IPv4 and TCP, tracks
+            the state of each connection, and computes its own checksums. Here the same Rust files
+            are compiled to WebAssembly, and your browser hands them the bytes.
+          </p>
+          <p>
+            Follow the colours. <span class="key yours">Orange</span> is your sequence number,
+            <span class="key mine">green</span> is mine. A striped field is one side confirming the
+            other’s number, plus one.
+          </p>
+          <p>
+            It’s an experiment, so there are gaps: no retransmission, no congestion control, and
+            it won’t acknowledge data yet. Send it “hello” and you’ll see.
+          </p>
+        </div>
+      </section>
+
+      <div id="work">
+        <article class="yaquod">
+          <h2>Yaquod</h2>
+          <p class="summary">
+            The backend for an autonomous ride-sharing platform. My graduation project, built by a
+            team of eight with mentoring from STMicroelectronics.
+          </p>
+          <dl>
+            <div><dt>MQTT</dt><dd>Handles communication with the vehicles, through a Mosquitto broker.</dd></div>
+            <div><dt>PostGIS</dt><dd>Answers the geospatial queries.</dd></div>
+            <div><dt>Redis</dt><dd>Pushes state changes out in real time, using Pub/Sub and keyspace notifications.</dd></div>
+            <div><dt>Spring Boot</dt><dd>Serves more than 20 REST endpoints, with 377 Mockito unit tests.</dd></div>
+          </dl>
+        </article>
+
+        <div class="pair">
+          <article>
+            <h2><a href="https://github.com/NaderMohamed325/social_media">Social media backend</a></h2>
+            <p>
+              A NestJS API for posts, comments, likes and direct messages. Here’s how a
+              notification gets to you:
+            </p>
+            <ol>
+              <li>Someone likes your post. The API puts a job on a BullMQ queue and moves on.</li>
+              <li>A worker picks it up and saves the notification to PostgreSQL.</li>
+              <li>If you’re online, Redis knows your socket and Socket.IO delivers it.</li>
+            </ol>
+          </article>
+
+          <article>
+            <h2><a href="https://github.com/NaderMohamed325/neo_client">neo_client</a></h2>
+            <p>
+              A command-line HTTP client in Rust with no HTTP library. It opens a TCP socket, writes
+              the request out by hand, and pretty-prints the JSON that comes back.
+            </p>
+            <pre><kbd>neo_client -u 127.0.0.1 -p 8000 -r /api</kbd>
+
+<samp>GET /api HTTP/1.1
+Host: 127.0.0.1:8000
+Connection: close</samp></pre>
+          </article>
+        </div>
+      </div>
+
+      <section class="about" id="about">
+        <h2>What I’m into</h2>
+        <div class="prose">
+          <p>
+            I like knowing how things work underneath the abstractions: concurrency, networking,
+            storage engines, databases.
+          </p>
+          <p>
+            My degree is in Electronics and Communications Engineering at Mansoura University,
+            where my GPA is 90%.
+          </p>
+        </div>
+        <dl class="tools">
+          <div><dt>Languages</dt><dd>Java, TypeScript, JavaScript, Rust, C, C++, Python</dd></div>
+          <div><dt>Backend</dt><dd>Spring Boot, NestJS, Express, Django, GraphQL</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB, Redis</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, RabbitMQ, MQTT, Git</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <h2>Send me a packet</h2>
+      <p>I’m open to backend and full-stack work.</p>
+      <a class="email" href="mailto:nnader@std.mans.edu.eg">nnader@std.mans.edu.eg</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/nadermohamed325">LinkedIn</a></li>
+        <li><a href="https://github.com/NaderMohamed325">GitHub</a></li>
+        <li><a href="https://www.facebook.com/Nader3250">Facebook</a></li>
+      </ul>
+    </footer>
+  </body>
 </html>
