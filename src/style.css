@@ -212,7 +212,7 @@ footer { padding: var(--band) var(--gutter) 2.5rem; background: var(--orange); }
 footer p { margin: 1rem 0 2rem; }
 .email {
   display: inline-block;
-  font: 800 clamp(1rem, 5.6vw, 5.25rem)/1.1 var(--display);
+  font: 800 clamp(1rem, 5.2vw, 5.25rem)/1.1 var(--display);
   letter-spacing: -0.03em;
 }
 footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: var(--band); }
