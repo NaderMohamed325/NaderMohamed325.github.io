@@ -1,7 +1,4 @@
-import '@fontsource-variable/anybody/standard.css';
-import '@fontsource-variable/atkinson-hyperlegible-next';
 import { Client, FLAGS, flagNames, startStack } from './tcp.js';
-import wasmUrl from './stack.wasm?url';
 
 const { SYN, ACK, PSH, FIN, RST } = FLAGS;
 const $ = (id) => document.getElementById(id);
@@ -196,7 +193,7 @@ drawPacket($('received'), 'My reply', null, '');
 drawLadder();
 
 try {
-  const response = await fetch(wasmUrl);
+  const response = await fetch(new URL('./stack.wasm', import.meta.url));
   if (!response.ok) throw new Error(`stack.wasm: ${response.status}`);
   deliver = await startStack(await response.arrayBuffer());
   await document.fonts.ready;

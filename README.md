@@ -4,10 +4,11 @@ My portfolio. The page runs [trust](https://github.com/NaderMohamed325/trust), m
 stack, compiled to WebAssembly.
 
 ```sh
-npm install
-npm run dev
+npm start   # http://localhost:8000, needs Python 3
 npm test
 ```
+
+There is no build step: the files in this repo are the site.
 
 - `index.html` holds all the text.
 - `src/tcp.js` builds packets and talks to the stack. `src/main.js` draws the exchange.
